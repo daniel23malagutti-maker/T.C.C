@@ -6,57 +6,54 @@
     <title>QuadCore Solutions | Tecnologia Sob Medida</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-
     <script src="funcoes.js"></script>
 
     <header>
-    <div class="logo-box">
-        <img src="img/logoSemFundo.png" alt="QuadCore Logo">
-    </div>
+        <div class="logo-box">
+            <img src="img/logoSemFundo.png" alt="QuadCore Logo">
+        </div>
 
-    <nav class="nav-container">
-        <a href="#">Home</a>
-        <a href="#">O que Fazemos</a>
-        <a href="#">Quem Somos</a>
-        <a href="#">Serviços</a>
-    </nav>
+        <nav class="nav-container">
+            <a href="#inicio">Home</a>
+            <a href="#o-que-fazemos">O que Fazemos</a>
+            <a href="#quem-somos">Quem Somos</a>
+            <a href="#servicos">Serviços</a>
+        </nav>
 
-    <div class="header-right">
-        <button class="btn-header">Fale Conosco</button>
-    </div>
-</header>
-
- 
+        <div class="header-right">
+            <button class="btn-header" onclick="document.getElementById('contato').scrollIntoView()">Fale Conosco</button>
+        </div>
+    </header>
 
     <main>
 
         <section id="inicio" class="inicio">
             <h1 class="bg-text">QuadCore</h1>
-            <div class="inicio-texto"></div>
-             <video autoplay muted loop playsinline class="bg-video">
-        <source src="img/videofundo.mp4" type="video/mp4">
-             </video>
-            <div class="inicio-texto">
-                <h1>SEU PROBLEMA, <br><span style="color: var(--verde-teal)">NOSSA SOLUÇÃO.</span></h1>
-                <p>A QuadCore é composta por quatro especialistas em software unidos
-                     pelo propósito de materializar ideias em sistemas robustos. 
-                     Desenvolvemos soluções personalizadas que aliam arquitetura sólida a tecnologias de ponta.</p>            
-                <button class="btn-cta">SOLICITAR PROPOSTA</button>
-            </div>
+            
+            <video autoplay muted loop playsinline class="bg-video">
+                <source src="img/videofundo.mp4" type="video/mp4">
+            </video>
 
-            <div class="inicio-img">
-                <img src="img/nossaSolução.png" alt="Ilustração de Solução Tecnológica">
-            </div>
+            <div class="container-central hero-layout">
+                <div class="inicio-texto">
+                    <h1>SEU PROBLEMA, <br><span style="color: var(--verde-teal)">NOSSA SOLUÇÃO.</span></h1>
+                    <p>A QuadCore é composta por quatro especialistas em software unidos
+                         pelo propósito de materializar ideias em sistemas robustos. 
+                         Desenvolvemos soluções personalizadas que aliam arquitetura sólida a tecnologias de ponta.</p>            
+                    <button class="btn-cta">SOLICITAR PROPOSTA</button>
+                </div>
 
+                <div class="inicio-img">
+                    <img src="img/nossaSolução.png" alt="Ilustração de Solução Tecnológica">
+                </div>
+            </div>
         </section>
 
-        <!-- O QUE FAZEMOS -->
         <section id="o-que-fazemos" class="secao-bg secao-1">
             <div class="secao-conteudo">
                 <h1>O QUE FAZEMOS</h1>
@@ -67,7 +64,6 @@
             </div>
         </section>
 
-        <!-- QUEM SOMOS -->
         <section id="quem-somos" class="secao-bg secao-2">
             <div class="secao-conteudo">
                 <h1>QUEM SOMOS</h1>
@@ -79,7 +75,6 @@
             </div>
         </section>
 
-        <!-- CONHEÇA MAIS -->
         <section class="secao-bg secao-3">
             <div class="secao-conteudo">
                 <h1>CONHEÇA UM POUCO MAIS</h1>
@@ -90,61 +85,63 @@
             </div>
         </section>
 
-        <!-- SERVIÇOS -->
         <section id="servicos" class="servicos">
-            <h1>NOSSOS SERVIÇOS</h1>
-            <div class="cards-container">
-                <div class="card">
-                    <h3>Sistemas Web</h3>
-                    <p>Plataformas robustas e painéis administrativos personalizados.</p>
-                </div>
-                <div class="card">
-                    <h3>Aplicativos Mobile</h3>
-                    <p>Soluções nativas ou híbridas para Android e iOS.</p>
-                </div>
-                <div class="card">
-                    <h3>Consultoria Tech</h3>
-                    <p>Análise de arquitetura e modernização de sistemas legados.</p>
-                </div>
-                <div class="card">
-                    <h3>Integrações (API)</h3>
-                    <p>Conexão eficiente entre diferentes softwares e banco de dados.</p>
+            <div class="container-central">
+                <h1 style="text-align: center; color: var(--azul-profundo);">NOSSOS SERVIÇOS</h1>
+                <div class="cards-container">
+                    <div class="card">
+                        <h3>Sistemas Web</h3>
+                        <p>Plataformas robustas e painéis administrativos personalizados.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Aplicativos Mobile</h3>
+                        <p>Soluções nativas ou híbridas para Android e iOS.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Consultoria Tech</h3>
+                        <p>Análise de arquitetura e modernização de sistemas legados.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Integrações (API)</h3>
+                        <p>Conexão eficiente entre diferentes softwares e banco de dados.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTATO -->
         <section id="contato" class="formulario-section">
-            <div class="formulario-content">
-                <h1>Vamos construir algo grande?</h1>
-                <p>
-                    Preencha o formulário e receba uma proposta técnica personalizada.
-                    Nossa equipe analisará sua demanda e retornará com uma estratégia inicial sem compromisso.
-                </p>
-            </div>
-            
-            <div class="formulario-box">
-                <form action="">
-                    <input type="text" placeholder="Seu Nome" required>
-                    <input type="email" placeholder="Seu E-mail Corporativo" required>
-                    <input type="text" placeholder="Empresa" required>
-                    <select>
-                        <option value="" disabled selected>Tipo de Projeto</option>
-                        <option value="web">Sistema Web</option>
-                        <option value="app">Aplicativo Mobile</option>
-                        <option value="consultoria">Consultoria</option>
-                        <option value="outro">Outro</option>
-                    </select>
-                    <textarea placeholder="Descreva brevemente seu desafio..."></textarea>
-                    <button type="submit">ENVIAR SOLICITAÇÃO</button>
-                </form>
+            <div class="container-central formulario-layout">
+                <div class="formulario-content">
+                    <h1>Vamos construir algo grande?</h1>
+                    <p>
+                        Preencha o formulário e receba uma proposta técnica personalizada.
+                        Nossa equipe analisará sua demanda e retornará com uma estratégia inicial sem compromisso.
+                    </p>
+                </div>
+                
+                <div class="formulario-box">
+                    <form action="">
+                        <input type="text" placeholder="Seu Nome" required>
+                        <input type="email" placeholder="Seu E-mail Corporativo" required>
+                        <input type="text" placeholder="Empresa" required>
+                        <select>
+                            <option value="" disabled selected>Tipo de Projeto</option>
+                            <option value="web">Sistema Web</option>
+                            <option value="app">Aplicativo Mobile</option>
+                            <option value="consultoria">Consultoria</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                        <textarea placeholder="Descreva brevemente seu desafio..."></textarea>
+                        <button type="submit">ENVIAR SOLICITAÇÃO</button>
+                    </form>
+                </div>
             </div>
         </section>
 
     </main>
 
     <footer>
-        <div class="footer-container">
+        <div class="container-central footer-container">
             <div class="footer-col">
                 <img src="img/logoSemFundo.png" alt="QuadCore Logo">
                 <p style="font-size: 0.85rem; max-width: 250px;">
@@ -175,8 +172,10 @@
             </div>
         </div>
         
-        <div class="copyright">
-            &copy; 2026 QuadCore Solutions. Todos os direitos reservados.
+        <div class="container-central">
+            <div class="copyright">
+                &copy; 2026 QuadCore Solutions. Todos os direitos reservados.
+            </div>
         </div>
     </footer>
 
