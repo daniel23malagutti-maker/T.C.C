@@ -1,0 +1,531 @@
+/* =========================================
+   1. VARIÁVEIS E RESET
+========================================= */
+:root {
+    --azul-profundo: #1F3A5F;
+    --azul-medio:    #2F5D8A;
+    --azul-claro:    #4A7FB5;
+    --verde-petroleo: #1E7F78;
+    --verde-teal:     #2FA39A;
+    --verde-suave:    #6CC7C0;
+    --branco-gelo:   #F5F7F9;
+    --cinza-claro:   #D9DEE3;
+    --grafite:       #2B2F33;
+    --prata:         #C9CED4;
+    --branco:        #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--branco-gelo);
+    color: var(--grafite);
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. HEADER
+========================================= */
+header {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    max-width: 95%;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    background: rgba(5, 25, 60, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 60px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    z-index: 1000;
+    animation: descerHeader 1s ease-out forwards;
+}
+
+
+.logo-box {
+    padding: 8px 22px;
+    border-radius: 50px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.logo-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+
+
+
+header img {
+    height: 40px;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+}
+
+
+header img:hover {
+    transform: scale(1.05);
+    
+}
+
+.nav-container {
+    display: flex;
+    gap: 30px;
+}
+
+
+
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+
+
+header nav a:hover {
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+}
+
+
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+.btn-header {
+    background: transparent;
+    border: 1px solid var(--verde-teal);
+    color: var(--verde-teal);
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-header:hover {
+    background: var(--verde-teal);
+    color: var(--branco);
+    box-shadow: 0 0 12px rgba(47,163,154,0.4);
+}
+.secao-1 {
+    background-color: #0B1F3A;
+}
+
+.secao-2 {
+    background-color: #081A30;
+}
+
+.secao-3 {
+    background-color: #061425;
+}
+
+
+/* =========================================
+   3. HERO
+========================================= */
+.inicio {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    overflow: hidden;
+}
+.inicio-texto {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+        
+        
+.inicio-texto h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--branco); 
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+.inicio-texto p {
+            font-size: 1.1rem;
+            color: var(--cinza-claro);
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }      
+
+
+.btn-cta {
+    background: linear-gradient(90deg, var(--azul-medio), var(--verde-petroleo));
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(47,163,154,0.4);
+}
+
+
+/* =========================================
+   4. SEÇÕES COM MESMA IMAGEM (ALTERAÇÃO)
+========================================= */
+
+.secao-bg {
+    border-top: 3px solid rgba(255,255,255,0.15);
+    border-top: 3px solid rgba(255,255,255,0.15);
+    border-bottom: 3px solid rgba(255,255,255,0.15);
+    position: relative;
+    padding: 120px 10%;
+    text-align: center;
+    color: var(--branco);
+    overflow: hidden;
+}
+
+/* Overlay */
+.secao-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Tom claro */
+.bg-claro::before {
+    background: rgba(0,0,0,0.35);
+}
+
+/* Tom escuro */
+.bg-escuro::before {
+    background: rgba(0,0,0,0.55);
+}
+
+/* Conteúdo acima do overlay */
+.secao-conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Separação elegante */
+.secao-bg + .secao-bg {
+    border-top: 3px solid rgba(255,255,255,0.15);
+}
+
+/* =========================================
+   5. SERVIÇOS
+========================================= */
+.servicos {
+    background-color: var(--branco-gelo);
+    padding: 100px 10%;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card {
+    background: var(--branco);
+    border: 1px solid var(--cinza-claro);
+    padding: 40px 30px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--verde-teal);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   6. CONTATO
+========================================= */
+.formulario-section {
+    background-color: var(--azul-profundo);
+    color: var(--branco);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    padding: 100px 10%;
+}
+
+.formulario-box {
+    background-color: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+input, textarea, select {
+    padding: 15px;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+button[type="submit"] {
+    padding: 15px;
+    background-color: var(--verde-teal);
+    color: var(--branco);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--verde-petroleo);
+}
+
+/* =========================================
+   7. FOOTER
+========================================= */
+ footer {
+            background-color: #152a45;
+            color: var(--prata);
+            padding: 60px 5% 20px;
+            border-top: 4px solid var(--verde-teal);
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 180px;
+        }
+
+        .footer-col img {
+            height: 150px; 
+            width: auto;
+            align-self: flex-start;
+            margin-bottom: 20px;
+            opacity: 1;
+        }
+
+        .footer-col h4 {
+            color: var(--branco);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--verde-teal);
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .footer-col a {
+            color: var(--prata);
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--verde-teal);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: var(--azul-claro);
+        }
+
+/* =========================================
+   8. RESPONSIVO
+========================================= */
+@media (max-width: 900px) {
+    header nav { display: none; }
+
+    .inicio {
+        flex-direction: column-reverse;
+        text-align: left;
+    }
+
+    .formulario-section {
+        flex-direction: column;
+    }
+
+    .secao-bg {
+        background-attachment: scroll;
+    }
+}
+
+/* ================================
+   ANIMAÇÕES HERO
+================================ */
+
+/* Texto vem da esquerda */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Imagem vem da direita */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes subirQuad {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes descerHeader {
+    from {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.inicio-texto {
+    flex: 1;
+    max-width: 600px;
+    animation: slideInLeft 1s ease-out forwards;
+}
+.inicio-img {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    animation: slideInRight 1s ease-out forwards;
+}
+.inicio-img {
+    animation: slideInRight 1s ease-out 0.3s forwards;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+.inicio::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+.bg-text {
+    position: absolute;
+    right: 40px;
+    bottom: -40px;
+
+    font-size: 220px;
+    font-weight: 900;
+    white-space: nowrap;
+    line-height: 0.9;
+
+    background: linear-gradient(
+        180deg,
+        rgba(47,93,138,0.45) 0%,   /* azul médio mais forte */
+        rgba(47,93,138,0.25) 50%,  /* meio suave */
+        rgba(47,93,138,0.08) 100%  /* quase transparente */
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    pointer-events: none;
+    z-index: 0;
+
+    animation: subirQuad 1.2s ease-out forwards;
+}
+
+
+
+
+
+
+
+   
