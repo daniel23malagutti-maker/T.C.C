@@ -31,7 +31,7 @@ body {
 
 /* CLASSE MÁGICA DE CENTRALIZAÇÃO */
 .container-central {
-    max-width: 1100px; /* Mesma largura do menu */
+    max-width: 1100px;
     margin: 0 auto;
     width: 100%;
     padding: 0 20px;
@@ -144,7 +144,7 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   3. HERO (INÍCIO)
+   3. HERO (INÍCIO) E FUNDO GIGANTE
 ========================================= */
 .inicio {
     position: relative;
@@ -194,6 +194,7 @@ header nav a:hover::after {
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
+    font-size: 1rem;
 }
 
 .btn-cta:hover {
@@ -238,55 +239,26 @@ header nav a:hover::after {
     z-index: -1;
 }
 
-/* O texto Gigante centralizado no fundo */
 .bg-text {
     position: absolute;
-    bottom: -40px; /* Volta para a altura exata que você tinha */
-    left: 50%; /* Joga o começo do texto para o meio da tela */
-    
-    font-size: 220px; /* Volta ao tamanho GRANDÃO original */
+    bottom: -40px;
+    left: 50%; 
+    font-size: 220px;
     font-weight: 900;
     white-space: nowrap;
     line-height: 0.9;
-    
-    background: linear-gradient(
-        180deg,
-        rgba(47,93,138,0.45) 0%,   
-        rgba(47,93,138,0.25) 50%,  
-        rgba(47,93,138,0.08) 100%  
-    );
+    background: linear-gradient(180deg, rgba(47,93,138,0.45) 0%, rgba(47,93,138,0.25) 50%, rgba(47,93,138,0.08) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     pointer-events: none;
     z-index: 0;
-    
-    /* Nova animação exclusiva para ele não quebrar */
     animation: subirQuadTexto 1.2s ease-out forwards;
-}
-
-/* ====================================================
-   O Segredo: Usar translate no X e Y juntos para não entortar
-==================================================== */
-@keyframes subirQuadTexto {
-    from {
-        opacity: 0;
-        /* Mantém -50% cravado no eixo X para ficar no centro, e desce o Y */
-        transform: translate(-50%, 80px); 
-    }
-    to {
-        opacity: 1;
-        /* Mantém -50% no eixo X, e sobe o Y para a posição final */
-        transform: translate(-50%, 0); 
-    }
 }
 
 /* =========================================
    4. SEÇÕES PARALLAX GERAIS
 ========================================= */
 .secao-1 { background-color: #0B1F3A; }
-.secao-2 { background-color: #081A30; }
-.secao-3 { background-color: #061425; }
-
 .secao-bg {
     border-top: 3px solid rgba(255,255,255,0.15);
     border-bottom: 3px solid rgba(255,255,255,0.15);
@@ -319,8 +291,10 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   5. QUEM SOMOS (NOVO LAYOUT)
+   5. QUEM SOMOS (LAYOUT CARDS FLUTUANTES)
 ========================================= */
+.secao-2 { background-color: #081A30; }
+
 .layout-quem-somos {
     display: flex;
     align-items: center;
@@ -328,10 +302,9 @@ header nav a:hover::after {
     gap: 80px;
     text-align: left;
     position: relative;
-    z-index: 2; /* Fica acima do overlay da section */
+    z-index: 2;
 }
 
-/* Lado Esquerdo (Imagens) */
 .quem-somos-visual {
     flex: 1;
     position: relative;
@@ -356,10 +329,9 @@ header nav a:hover::after {
     object-fit: cover;
 }
 
-/* Cards Flutuantes Escuros */
 .float-card {
     position: absolute;
-    background-color: #121822; /* Fundo escuro premium */
+    background-color: #121822; 
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 18px 25px;
     border-radius: 8px;
@@ -390,7 +362,6 @@ header nav a:hover::after {
     font-size: 1.2rem;
 }
 
-/* Lista com bolinhas verdes */
 .stats-list {
     list-style: none;
     padding: 0;
@@ -418,7 +389,6 @@ header nav a:hover::after {
     margin-top: 5px; 
 }
 
-/* Lado Direito (Textos e Botão) */
 .quem-somos-texto {
     flex: 1;
     max-width: 550px;
@@ -439,7 +409,6 @@ header nav a:hover::after {
     line-height: 1.8;
 }
 
-/* Botão Redondo com Borda (Ghost Button) */
 .btn-especialista {
     display: inline-flex;
     align-items: center;
@@ -466,7 +435,6 @@ header nav a:hover::after {
     border-color: #081A30; 
 }
 
-/* Ícone de Seta Circular */
 .arrow-icon {
     display: flex;
     align-items: center;
@@ -484,7 +452,88 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   6. SERVIÇOS
+   6. CONHEÇA MAIS (CARD AZUL COM CURVAS)
+========================================= */
+.secao-cta-wrapper {
+    background-color: var(--branco-gelo); /* Fundo claro para contrastar o card */
+    padding: 100px 20px;
+}
+
+.card-conheca-flutuante {
+    /* Gradiente azul QuadCore */
+    background: linear-gradient(135deg, var(--azul-medio) 0%, #061425 100%);
+    border-radius: 24px;
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(31, 58, 95, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-conheca-conteudo {
+    position: relative;
+    z-index: 2; /* Texto acima das ondas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-conheca-conteudo h2 {
+    color: var(--branco);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.card-conheca-conteudo p {
+    color: #e0e0e0;
+    font-size: 1.15rem;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+
+/* Ondas Curvas Decorativas no fundo do card */
+.onda-decorativa {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.08); /* Borda orgânica sutil */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.onda-1 {
+    width: 600px;
+    height: 600px;
+    top: -300px;
+    left: -200px;
+    /* Gera a forma de "gota" curva usando border-radius complexo */
+    border-radius: 40% 60% 70% 30% / 50% 30% 70% 50%;
+    transform: rotate(-15deg);
+}
+
+.onda-2 {
+    width: 500px;
+    height: 500px;
+    bottom: -250px;
+    right: -150px;
+    border-radius: 60% 40% 30% 70% / 70% 50% 30% 60%;
+    transform: rotate(45deg);
+    border-color: rgba(47, 163, 154, 0.15); /* Detalhe com a cor verde teal */
+}
+
+.onda-3 {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    right: 15%;
+    border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+    transform: translateY(-50%) rotate(20deg);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   7. SERVIÇOS
 ========================================= */
 .servicos {
     background-color: var(--branco-gelo);
@@ -513,7 +562,7 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   7. CONTATO
+   8. CONTATO
 ========================================= */
 .formulario-section {
     background-color: var(--azul-profundo);
@@ -567,7 +616,7 @@ button[type="submit"]:hover {
 }
 
 /* =========================================
-   8. FOOTER
+   9. FOOTER
 ========================================= */
 footer {
     background-color: #152a45;
@@ -628,7 +677,7 @@ footer {
 }
 
 /* =========================================
-   9. RESPONSIVO (MOBILE)
+   10. RESPONSIVO (MOBILE)
 ========================================= */
 @media (max-width: 900px) {
     header nav { display: none; }
@@ -652,7 +701,10 @@ footer {
         padding-bottom: 50px;
     }
 
-    /* AJUSTES SEÇÃO QUEM SOMOS - MOBILE */
+    .bg-text {
+        font-size: 100px;
+    }
+
     .layout-quem-somos {
         flex-direction: column;
         text-align: center;
@@ -672,6 +724,14 @@ footer {
         left: 0;
         bottom: -20px;
         width: 90%;
+    }
+
+    .card-conheca-flutuante {
+        padding: 50px 20px;
+    }
+    
+    .card-conheca-conteudo h2 {
+        font-size: 2rem;
     }
 
     .formulario-layout {
@@ -698,7 +758,7 @@ footer {
 }
 
 /* ================================
-   10. ANIMAÇÕES
+   11. ANIMAÇÕES
 ================================ */
 
 @keyframes descerHeader {
@@ -734,13 +794,13 @@ footer {
     }
 }
 
-@keyframes subirQuad {
+@keyframes subirQuadTexto {
     from {
         opacity: 0;
-        transform: translate(-50%, 80px);
+        transform: translate(-50%, 80px); 
     }
     to {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translate(-50%, 0); 
     }
 }
