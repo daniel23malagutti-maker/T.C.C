@@ -29,7 +29,7 @@ body {
     line-height: 1.6;
 }
 
-/* --- CLASSE PRINCIPAL PARA MANTER TUDO ALINHADO NO MEIO --- */
+/* CLASSE MÁGICA DE CENTRALIZAÇÃO */
 .container-central {
     max-width: 1100px; /* Mesma largura do menu */
     margin: 0 auto;
@@ -44,7 +44,7 @@ header {
     position: fixed;
     top: 25px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%); 
     width: 1100px;
     max-width: 95%;
     height: 85px;
@@ -59,6 +59,7 @@ header {
     border-radius: 60px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.4);
     z-index: 1000;
+    
     animation: descerHeader 1s ease-out forwards;
 }
 
@@ -116,7 +117,6 @@ header nav a::after {
 }
 
 header nav a:hover {
-    background: rgba(255,255,255,0.12);
     color: #ffffff;
 }
 
@@ -143,10 +143,6 @@ header nav a:hover::after {
     box-shadow: 0 0 12px rgba(47,163,154,0.4);
 }
 
-.secao-1 { background-color: #0B1F3A; }
-.secao-2 { background-color: #081A30; }
-.secao-3 { background-color: #061425; }
-
 /* =========================================
    3. HERO (INÍCIO)
 ========================================= */
@@ -155,9 +151,8 @@ header nav a:hover::after {
     height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 0; 
     overflow: hidden;
+    padding: 0;
 }
 
 .hero-layout {
@@ -212,7 +207,7 @@ header nav a:hover::after {
     justify-content: center;
     align-items: center;
     animation: slideInRight 1.5s ease-out 0.2s forwards;
-    opacity: 0; /* Começa invisível para a animação */
+    opacity: 0;
 }
 
 .inicio-img img {
@@ -237,7 +232,7 @@ header nav a:hover::after {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
     top: 0;
     left: 0;
     z-index: -1;
@@ -246,24 +241,52 @@ header nav a:hover::after {
 /* O texto Gigante centralizado no fundo */
 .bg-text {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: -20px;
-    font-size: 220px;
+    bottom: -40px; /* Volta para a altura exata que você tinha */
+    left: 50%; /* Joga o começo do texto para o meio da tela */
+    
+    font-size: 220px; /* Volta ao tamanho GRANDÃO original */
     font-weight: 900;
     white-space: nowrap;
     line-height: 0.9;
-    background: linear-gradient(180deg, rgba(47,93,138,0.45) 0%, rgba(47,93,138,0.25) 50%, rgba(47,93,138,0.08) 100%);
+    
+    background: linear-gradient(
+        180deg,
+        rgba(47,93,138,0.45) 0%,   
+        rgba(47,93,138,0.25) 50%,  
+        rgba(47,93,138,0.08) 100%  
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     pointer-events: none;
     z-index: 0;
-    animation: subirQuad 1.2s ease-out forwards;
+    
+    /* Nova animação exclusiva para ele não quebrar */
+    animation: subirQuadTexto 1.2s ease-out forwards;
+}
+
+/* ====================================================
+   O Segredo: Usar translate no X e Y juntos para não entortar
+==================================================== */
+@keyframes subirQuadTexto {
+    from {
+        opacity: 0;
+        /* Mantém -50% cravado no eixo X para ficar no centro, e desce o Y */
+        transform: translate(-50%, 80px); 
+    }
+    to {
+        opacity: 1;
+        /* Mantém -50% no eixo X, e sobe o Y para a posição final */
+        transform: translate(-50%, 0); 
+    }
 }
 
 /* =========================================
-   4. SEÇÕES PARALLAX COM FUNDO
+   4. SEÇÕES PARALLAX GERAIS
 ========================================= */
+.secao-1 { background-color: #0B1F3A; }
+.secao-2 { background-color: #081A30; }
+.secao-3 { background-color: #061425; }
+
 .secao-bg {
     border-top: 3px solid rgba(255,255,255,0.15);
     border-bottom: 3px solid rgba(255,255,255,0.15);
@@ -296,7 +319,172 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   5. SERVIÇOS
+   5. QUEM SOMOS (NOVO LAYOUT)
+========================================= */
+.layout-quem-somos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    text-align: left;
+    position: relative;
+    z-index: 2; /* Fica acima do overlay da section */
+}
+
+/* Lado Esquerdo (Imagens) */
+.quem-somos-visual {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.visual-img-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.visual-img-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Cards Flutuantes Escuros */
+.float-card {
+    position: absolute;
+    background-color: #121822; /* Fundo escuro premium */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 25px;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+    color: var(--branco);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.float-top-right {
+    top: 10px;
+    right: -30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.float-bottom-left {
+    bottom: -10px;
+    left: -40px;
+    padding: 25px;
+    max-width: 280px;
+}
+
+.icon-verde {
+    color: var(--verde-teal);
+    font-size: 1.2rem;
+}
+
+/* Lista com bolinhas verdes */
+.stats-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stats-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    color: #d1d5db; 
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--verde-teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px; 
+}
+
+/* Lado Direito (Textos e Botão) */
+.quem-somos-texto {
+    flex: 1;
+    max-width: 550px;
+}
+
+.quem-somos-texto h2 {
+    font-size: 3.2rem;
+    color: var(--branco);
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.quem-somos-texto p {
+    color: var(--cinza-claro);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Botão Redondo com Borda (Ghost Button) */
+.btn-especialista {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: transparent;
+    border: 2px solid var(--verde-teal);
+    color: var(--verde-teal);
+    padding: 10px 25px 10px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-especialista:hover {
+    background-color: var(--verde-teal);
+    color: #081A30; 
+    box-shadow: 0 5px 20px rgba(47, 163, 154, 0.4);
+}
+
+.btn-especialista:hover .arrow-icon {
+    border-color: #081A30; 
+}
+
+/* Ícone de Seta Circular */
+.arrow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--verde-teal);
+    border-radius: 50%;
+    transition: border-color 0.3s;
+}
+
+.arrow-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   6. SERVIÇOS
 ========================================= */
 .servicos {
     background-color: var(--branco-gelo);
@@ -315,7 +503,6 @@ header nav a:hover::after {
     border: 1px solid var(--cinza-claro);
     padding: 40px 30px;
     border-radius: 8px;
-    /* DICA: Somente anima transform e box-shadow para não anular a opacidade do JS */
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -326,7 +513,7 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   6. CONTATO
+   7. CONTATO
 ========================================= */
 .formulario-section {
     background-color: var(--azul-profundo);
@@ -380,12 +567,12 @@ button[type="submit"]:hover {
 }
 
 /* =========================================
-   7. FOOTER
+   8. FOOTER
 ========================================= */
 footer {
     background-color: #152a45;
     color: var(--prata);
-    padding: 60px 0 20px;
+    padding: 60px 0 20px 0;
     border-top: 4px solid var(--verde-teal);
 }
 
@@ -404,11 +591,10 @@ footer {
 }
 
 .footer-col img {
-    height: 150px; 
+    height: 100px; 
     width: auto;
     align-self: flex-start;
     margin-bottom: 20px;
-    opacity: 1;
 }
 
 .footer-col h4 {
@@ -442,7 +628,7 @@ footer {
 }
 
 /* =========================================
-   8. RESPONSIVO MOBILE
+   9. RESPONSIVO (MOBILE)
 ========================================= */
 @media (max-width: 900px) {
     header nav { display: none; }
@@ -466,8 +652,26 @@ footer {
         padding-bottom: 50px;
     }
 
-    .bg-text {
-        font-size: 100px; /* Reduz texto de fundo em telas pequenas */
+    /* AJUSTES SEÇÃO QUEM SOMOS - MOBILE */
+    .layout-quem-somos {
+        flex-direction: column;
+        text-align: center;
+        gap: 60px;
+    }
+
+    .quem-somos-texto {
+        text-align: left;
+    }
+
+    .float-top-right {
+        right: 0;
+        top: -10px;
+    }
+
+    .float-bottom-left {
+        left: 0;
+        bottom: -20px;
+        width: 90%;
     }
 
     .formulario-layout {
@@ -477,10 +681,13 @@ footer {
 
     .footer-container {
         flex-direction: column;
-        align-items: center;
         text-align: center;
     }
-
+    
+    .footer-col {
+        align-items: center;
+    }
+    
     .footer-col img {
         align-self: center;
     }
@@ -491,14 +698,13 @@ footer {
 }
 
 /* ================================
-   9. ANIMAÇÕES CORRIGIDAS
+   10. ANIMAÇÕES
 ================================ */
 
-/* Correção para o Header não escorregar para o lado */
 @keyframes descerHeader {
     from {
         opacity: 0;
-        transform: translate(-50%, -80px); /* O Segredo é manter o translate X e Y juntos */
+        transform: translate(-50%, -80px); 
     }
     to {
         opacity: 1;
@@ -509,7 +715,7 @@ footer {
 @keyframes slideInLeft {
     from {
         opacity: 0;
-        transform: translateX(-80px); /* Usa X para deslizar horizontalmente */
+        transform: translateX(-80px); 
     }
     to {
         opacity: 1;
@@ -528,7 +734,6 @@ footer {
     }
 }
 
-/* Correção para o texto QuadCore manter o centro */
 @keyframes subirQuad {
     from {
         opacity: 0;
