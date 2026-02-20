@@ -455,12 +455,11 @@ header nav a:hover::after {
    6. CONHEÇA MAIS (CARD AZUL COM CURVAS)
 ========================================= */
 .secao-cta-wrapper {
-    background-color: var(--branco-gelo); /* Fundo claro para contrastar o card */
+    background-color: var(--branco-gelo); 
     padding: 100px 20px;
 }
 
 .card-conheca-flutuante {
-    /* Gradiente azul QuadCore */
     background: linear-gradient(135deg, var(--azul-medio) 0%, #061425 100%);
     border-radius: 24px;
     padding: 80px 40px;
@@ -473,7 +472,7 @@ header nav a:hover::after {
 
 .card-conheca-conteudo {
     position: relative;
-    z-index: 2; /* Texto acima das ondas */
+    z-index: 2; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -494,10 +493,9 @@ header nav a:hover::after {
     line-height: 1.6;
 }
 
-/* Ondas Curvas Decorativas no fundo do card */
 .onda-decorativa {
     position: absolute;
-    border: 2px solid rgba(255, 255, 255, 0.08); /* Borda orgânica sutil */
+    border: 2px solid rgba(255, 255, 255, 0.08); 
     z-index: 1;
     pointer-events: none;
 }
@@ -507,7 +505,6 @@ header nav a:hover::after {
     height: 600px;
     top: -300px;
     left: -200px;
-    /* Gera a forma de "gota" curva usando border-radius complexo */
     border-radius: 40% 60% 70% 30% / 50% 30% 70% 50%;
     transform: rotate(-15deg);
 }
@@ -519,7 +516,7 @@ header nav a:hover::after {
     right: -150px;
     border-radius: 60% 40% 30% 70% / 70% 50% 30% 60%;
     transform: rotate(45deg);
-    border-color: rgba(47, 163, 154, 0.15); /* Detalhe com a cor verde teal */
+    border-color: rgba(47, 163, 154, 0.15); 
 }
 
 .onda-3 {
@@ -533,32 +530,109 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   7. SERVIÇOS
+   7. SERVIÇOS (NOVO DESIGN DIAMANTE)
 ========================================= */
 .servicos {
-    background-color: var(--branco-gelo);
-    padding: 100px 0;
+    background-color: #f8f9fa; /* Fundo bem claro elegante */
+    padding: 120px 0 100px 0;
+}
+
+/* Cabeçalho da Seção Idêntico à Foto */
+.servicos-header {
+    text-align: center;
+    margin-bottom: 90px; /* Mais espaço para os ícones subirem */
+}
+
+.tag-servicos {
+    display: inline-block;
+    color: var(--azul-claro);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    background: rgba(74, 127, 181, 0.1);
+    padding: 6px 20px;
+    border-radius: 50px;
+}
+
+.servicos-header h1 {
+    font-size: 2.5rem;
+    color: var(--grafite);
+    font-weight: 800;
+}
+
+.servicos-header h1 span {
+    color: var(--azul-medio); /* Palavra destacada */
 }
 
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 30px;
-    margin-top: 50px;
 }
 
+/* Estilo do Card Novo */
 .card {
     background: var(--branco);
-    border: 1px solid var(--cinza-claro);
-    padding: 40px 30px;
-    border-radius: 8px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: none;
+    padding: 70px 30px 40px 30px; /* Padding top enorme para acomodar o ícone flutuante */
+    border-radius: 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin-top: 30px; /* Importante para o ícone não bater no teto */
 }
 
 .card:hover {
-    border-color: var(--verde-teal);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(31, 58, 95, 0.15);
+}
+
+/* Ícone de Losango Flutuante (Metade pra fora do card) */
+.icon-servico {
+    position: absolute;
+    top: -35px; /* Empurra pra cima do card */
+    left: 50%;
+    width: 70px;
+    height: 70px;
+    /* Gradiente Azul QuadCore */
+    background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-profundo) 100%);
+    border-radius: 18px; /* Arredonda as pontas do losango */
+    transform: translateX(-50%) rotate(45deg); /* Gira em forma de diamante */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(31, 58, 95, 0.3);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Quando passa o mouse no card, o ícone fica verde */
+.card:hover .icon-servico {
+    background: linear-gradient(135deg, var(--verde-suave) 0%, var(--verde-petroleo) 100%);
+    box-shadow: 0 10px 20px rgba(47, 163, 154, 0.4);
+}
+
+/* O SVG dentro precisa desgarrar (-45deg) para não ficar torto */
+.icon-servico svg {
+    transform: rotate(-45deg);
+    width: 32px;
+    height: 32px;
+    color: var(--branco);
+}
+
+.card h3 {
+    color: var(--azul-profundo);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.card p {
+    color: #5c6a7a; /* Cinza específico para contraste no branco */
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
 /* =========================================
@@ -731,6 +805,11 @@ footer {
     }
     
     .card-conheca-conteudo h2 {
+        font-size: 2rem;
+    }
+
+    /* Ajuste do título de serviços para mobile */
+    .servicos-header h1 {
         font-size: 2rem;
     }
 
