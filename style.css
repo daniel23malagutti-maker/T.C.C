@@ -530,17 +530,16 @@ header nav a:hover::after {
 }
 
 /* =========================================
-   7. SERVIÇOS (NOVO DESIGN DIAMANTE)
+   7. SERVIÇOS (DIAMANTE)
 ========================================= */
 .servicos {
-    background-color: #f8f9fa; /* Fundo bem claro elegante */
+    background-color: #f8f9fa;
     padding: 120px 0 100px 0;
 }
 
-/* Cabeçalho da Seção Idêntico à Foto */
 .servicos-header {
     text-align: center;
-    margin-bottom: 90px; /* Mais espaço para os ícones subirem */
+    margin-bottom: 90px;
 }
 
 .tag-servicos {
@@ -563,7 +562,7 @@ header nav a:hover::after {
 }
 
 .servicos-header h1 span {
-    color: var(--azul-medio); /* Palavra destacada */
+    color: var(--azul-medio); 
 }
 
 .cards-container {
@@ -572,17 +571,16 @@ header nav a:hover::after {
     gap: 30px;
 }
 
-/* Estilo do Card Novo */
 .card {
     background: var(--branco);
     border: none;
-    padding: 70px 30px 40px 30px; /* Padding top enorme para acomodar o ícone flutuante */
+    padding: 70px 30px 40px 30px; 
     border-radius: 16px;
     text-align: center;
     position: relative;
     box-shadow: 0 10px 40px rgba(0,0,0,0.04);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
-    margin-top: 30px; /* Importante para o ícone não bater no teto */
+    margin-top: 30px; 
 }
 
 .card:hover {
@@ -590,17 +588,15 @@ header nav a:hover::after {
     box-shadow: 0 20px 40px rgba(31, 58, 95, 0.15);
 }
 
-/* Ícone de Losango Flutuante (Metade pra fora do card) */
 .icon-servico {
     position: absolute;
-    top: -35px; /* Empurra pra cima do card */
+    top: -35px; 
     left: 50%;
     width: 70px;
     height: 70px;
-    /* Gradiente Azul QuadCore */
     background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-profundo) 100%);
-    border-radius: 18px; /* Arredonda as pontas do losango */
-    transform: translateX(-50%) rotate(45deg); /* Gira em forma de diamante */
+    border-radius: 18px; 
+    transform: translateX(-50%) rotate(45deg); 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -608,13 +604,11 @@ header nav a:hover::after {
     transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Quando passa o mouse no card, o ícone fica verde */
 .card:hover .icon-servico {
     background: linear-gradient(135deg, var(--verde-suave) 0%, var(--verde-petroleo) 100%);
     box-shadow: 0 10px 20px rgba(47, 163, 154, 0.4);
 }
 
-/* O SVG dentro precisa desgarrar (-45deg) para não ficar torto */
 .icon-servico svg {
     transform: rotate(-45deg);
     width: 32px;
@@ -630,13 +624,13 @@ header nav a:hover::after {
 }
 
 .card p {
-    color: #5c6a7a; /* Cinza específico para contraste no branco */
+    color: #5c6a7a; 
     font-size: 0.95rem;
     line-height: 1.6;
 }
 
 /* =========================================
-   8. CONTATO
+   8. CONTATO (CABEÇALHO + IMAGEM/FORMULÁRIO NEON)
 ========================================= */
 .formulario-section {
     background-color: var(--azul-profundo);
@@ -644,26 +638,96 @@ header nav a:hover::after {
     padding: 100px 0;
 }
 
+/* NOVO: Cabeçalho superior centralizado */
+.contato-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.contato-header h1 {
+    font-size: 2.8rem;
+    color: var(--branco);
+    margin-bottom: 20px;
+}
+
+.contato-header p {
+    color: var(--cinza-claro);
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Grid Lado a Lado (Imagem e Formulário) */
 .formulario-layout {
     display: flex;
     flex-wrap: wrap;
-    gap: 50px;
+    gap: 60px;
     align-items: center;
 }
 
-.formulario-content {
+/* Coluna da Imagem (Esquerda) */
+.contato-img-wrapper {
     flex: 1;
     min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+.contato-img-wrapper img {
+    width: 100%;
+    max-width: 450px; /* Tamanho controlado para não ficar gigante */
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3)); /* Sombra bonita na mala */
+}
+
+/* CAIXA DO FORMULÁRIO COM NEON (Direita) */
 .formulario-box {
     flex: 1;
     min-width: 300px;
-    background-color: rgba(255,255,255,0.05);
+    position: relative;
     padding: 40px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    border-radius: 14px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden; 
+    z-index: 1;
+}
+
+.formulario-box::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 35%,
+        var(--azul-claro) 45%,
+        var(--verde-teal) 50%,
+        transparent 50%,
+        transparent 85%,
+        var(--azul-claro) 95%,
+        var(--verde-teal) 100%
+    );
+    animation: girarBordaNeon 5s linear infinite;
+    z-index: -2;
+}
+
+.formulario-box::after {
+    content: '';
+    position: absolute;
+    inset: 3px; 
+    background-color: #1A3050; 
+    border-radius: 11px; 
+    z-index: -1;
+}
+
+.formulario-box form {
+    position: relative;
+    z-index: 2;
 }
 
 input, textarea, select {
@@ -672,6 +736,7 @@ input, textarea, select {
     border: none;
     margin-bottom: 10px;
     width: 100%;
+    font-family: inherit;
 }
 
 button[type="submit"] {
@@ -683,6 +748,7 @@ button[type="submit"] {
     font-weight: bold;
     cursor: pointer;
     width: 100%;
+    transition: 0.3s ease;
 }
 
 button[type="submit"]:hover {
@@ -808,14 +874,22 @@ footer {
         font-size: 2rem;
     }
 
-    /* Ajuste do título de serviços para mobile */
     .servicos-header h1 {
         font-size: 2rem;
     }
 
+    /* Ajuste Contato Mobile: Texto, depois Imagem, depois Formulário */
+    .contato-header h1 {
+        font-size: 2rem;
+    }
+    
     .formulario-layout {
         flex-direction: column;
         text-align: center;
+    }
+
+    .contato-img-wrapper {
+        margin-bottom: 20px;
     }
 
     .footer-container {
@@ -882,4 +956,9 @@ footer {
         opacity: 1;
         transform: translate(-50%, 0); 
     }
+}
+
+@keyframes girarBordaNeon {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
