@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde em Dia - Dashboard</title>
+    <style>
+        :root {
+            --primary: #0077b6;
+            --bg-color: #f0faff;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 120px;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            /* MESMO FUNDO DO LOGIN */
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230077b6' fill-opacity='0.08'%3E%3Cpath d='M30 10h5v5h-5zM10 30h5v5h-10zM50 20h5v5h-5zM20 50h5v5h-5zM60 60h5v5h-5z'/%3E%3Ccircle cx='40' cy='40' r='2'/%3E%3Cpath d='M38 35h4v10h-4zM35 38h10v4h-10z'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* CABEÇALHO REDONDO CENTRALIZADO */
+        .nav-wrapper {
+            position: fixed;
+            top: 25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .navbar {
+            background: var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-link.active { background: white; color: var(--primary); }
+
+        /* CARDS DE CONTEÚDO */
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+        .tab-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary); margin-top: 0; }
+        
+        .btn-acao {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-wrapper">
+        <nav class="navbar">
+            <span style="font-size: 20px;">🩺</span>
+            <a href="#" class="nav-link active" onclick="abrirAba('home', this)">Início</a>
+            <a href="#" class="nav-link" onclick="abrirAba('remedios', this)">Remédios</a>
+            <a href="#" class="nav-link" onclick="abrirAba('sintomas', this)">Sintomas</a>
+            <a href="#" class="nav-link" onclick="abrirAba('consultas', this)">Consultas</a>
+            <a href="#" class="nav-link" onclick="abrirAba('exames', this)">Exames</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <section id="home" class="tab-content active">
+            <h2>👥 Cadastro de Perfis</h2>
+            <p>Gerencie sua família:</p>
+            <input type="text" placeholder="Nome do perfil" style="width: 70%; padding: 10px; border-radius: 10px; border: 1px solid #ddd;">
+            <button class="btn-acao">Adicionar</button>
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+            <h3>Seu Resumo</h3>
+            <p>Bem-vindo ao Saúde em Dia!</p>
+        </section>
+
+        <section id="remedios" class="tab-content">
+            <h2>💊 Controle de Medicamentos</h2>
+            <p>Lista de remédios cadastrados aparecerá aqui.</p>
+        </section>
+
+        <section id="sintomas" class="tab-content">
+            <h2>🌡️ Registro de Sintomas</h2>
+            <p>Como você está se sentindo hoje?</p>
+        </section>
+
+        <section id="consultas" class="tab-content">
+            <h2>📅 Consultas Médicas</h2>
+            <p>Agende seus próximos compromissos.</p>
+        </section>
+
+        <section id="exames" class="tab-content">
+            <h2>📝 Resultados de Exames</h2>
+            <p>Anexe e visualize seus arquivos de exames.</p>
+        </section>
+    </div>
+
+    <script>
+        function abrirAba(id, element) {
+            // Esconde todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            // Desativa todos os links
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            
+            // Ativa a aba e o link clicado
+            document.getElementById(id).classList.add('active');
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
